@@ -1,0 +1,25 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python Cache & Compiled Code
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Project-specific temporary/output files
+temp_*_full.mp4
+*.part
+*.ytdl
+
+# Personal session files (Important for security)
+cookies.txt
+*.cookie
