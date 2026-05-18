@@ -26,33 +26,31 @@
 
 本專案透過以下四大核心支柱，徹底攻破 SABR 防禦：
 
-```mermaid
-graph TD
-    A[YouTube URL & Timestamps] --> B[main.py CLI Interface]
-    B --> C[utils.py Environment Check]
-    C -->|Auto Prepend PATH| D[/opt/homebrew/bin/deno & ffmpeg]
-    B --> E[extractor.py ClipExtractor]
-    
-    subgraph SABR Bypass Layer
-        E --> F[curl_cffi TLS Impersonator]
-        E --> G[Deno JS Engine Sandbox]
-        E --> H[Browser Session Cookie Sync]
-    end
-    
-    F -->|JA3 Chrome-133 Fingerprint| I(YouTube Server)
-    G -->|Solve Decryption Challenge| I
-    H -->|Validate Active Session| I
-    
-    I --> J{Mode 1: Direct Range Seek Allowed?}
-    J -->|Yes| K[Download & Cut Range Directly]
-    J -->|No - Seek Forbidden| L[Mode 2 Fallback: Sequential Stream Fetching]
-    
-    L --> M[Download Full Stream Sequential]
-    M --> N[FFmpeg Frame-Accurate Cut -c:v libx264 -c:a aac]
-    N --> O[Delete Temp Full File]
-    
-    K --> P[Output Optimized MP4 Clip]
-    O --> P
+```text
+[ 影片網址 & 時間點輸入 ] ────► [ main.py CLI 互動介面 ]
+                                     │
+                                     ▼ (環境變數檢測 & 自動路徑注入)
+                               [ utils.py ] ──► 動態加載 Homebrew Deno & FFmpeg
+                                     │
+                                     ▼ (啟動雙軌下載剪取引擎)
+                               [ extractor.py ]
+                                     │
+        ┌────────────────────────────┴────────────────────────────┐
+        ▼ (SABR 安全繞過層)                                        ▼ (系統執行決策)
+  ┌──────────────────────────────────────────────┐          ┌───────────────────────────┐
+  │  1. curl_cffi 瀏覽器指紋偽裝 (Chrome-133)    │          │ 軌道一：Direct Range Mode │
+  │  2. Deno 執行沙盒實時 JS 解密 (PO Token)     │          │    (直接區間下載，極速)   │
+  │  3. 瀏覽器 Session Cookie 登入憑證同步       │          └─────────────┬─────────────┘
+  └──────────────────────────────────────────────┘                        │
+                                                                          ▼ (若 Direct Seek 被拒/403)
+                                                            ┌───────────────────────────┐
+                                                            │ 軌道二：Sequential Stream │
+                                                            │   (順序分段下載 + 本機    │
+                                                            │    FFmpeg 幀精準影音剪取) │
+                                                            └─────────────┬─────────────┘
+                                                                          │
+                                                                          ▼
+                                                            [ 產出精準優化後的 MP4 影片 ]
 ```
 
 ### 1. Python 3.14.5 環境升級
