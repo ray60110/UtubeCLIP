@@ -82,6 +82,29 @@
 
 ---
 
+## 💻 開發環境與建議使用環境 (Environments)
+
+為確保 **SABR 認證繞過** 與 **JS Decryption 沙盒** 能穩定運作，請參考以下環境配置：
+
+### 🛠️ 開發環境 (Our Development Environment)
+本工具是在以下配置的環境下進行全面測試與成功驗證：
+* **作業系統 (OS)**：macOS Sequoia 15 (Apple Silicon M-series ARM64)
+* **終端機殼層 (Shell)**：Zsh (macOS 預設)
+* **Python 核心**：`Python 3.14.5` (由 Homebrew 獨立管理安裝，避開 macOS 預設的 3.9 舊版本)
+* **JS 解密引擎**：`Deno 1.x / 2.x` (安裝於 `/opt/homebrew/bin/deno`)
+* **剪輯工具**：`FFmpeg` (安裝於 `/opt/homebrew/bin/ffmpeg`)
+* **核心套件庫**：`yt-dlp 2026.03.17` + `curl-cffi 0.14.0` (以 pip 隔離安裝於 `.venv` 中)
+
+### 📋 建議執行環境 (Recommended Environment)
+* **建議系統**：**macOS** (首選，因為腳本內含 macOS 獨有的 Safari / Chrome 安全 Cookie 提取路徑) 或 **Linux (Ubuntu/Debian)**。
+* **Python 版本**：**`Python >= 3.10`** (🚨 必須！新版 `yt-dlp` 及指紋庫已全面停止支援 Python 3.9)。
+* **必備外部軟體**：
+  * **`Deno`** (核心驗證挑戰必備！若缺乏 Deno，YouTube 將直接拒絕提供高解析度串流的 PO Token)。
+  * **`FFmpeg`** (影片拼接與精準切片必備)。
+* **建議瀏覽器**：本地端安裝有 **Google Chrome** 或 **Apple Safari**，且有登入 YouTube 的活躍 Session（這有助於自動無痛提取 Cookie 同步行為，100% 規避封鎖）。
+
+---
+
 ## 快速安裝與使用指南 (macOS)
 
 ### 1. 安裝系統級預備套件
