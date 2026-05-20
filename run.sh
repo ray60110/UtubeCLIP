@@ -9,7 +9,15 @@ cd "$SCRIPT_DIR"
 
 echo -e "\033[1;36mInitializing YouTube SABR Clip Extractor Environment...\033[0m"
 
-# 1. Check and Create Virtual Environment
+# 1. Check and Rebuild Virtual Environment if broken/relocated
+if [ -d ".venv" ]; then
+    # Test if python, pip, and yt-dlp impersonation targets are operational
+    if ! .venv/bin/python -c "import sys" &>/dev/null || ! .venv/bin/pip --version &>/dev/null || ! .venv/bin/yt-dlp --list-impersonate-targets 2>/dev/null | grep -q "Chrome-"; then
+        echo -e "\033[1;31mDetected broken, relocated, or incompatible virtual environment. Rebuilding...\033[0m"
+        rm -rf .venv
+    fi
+fi
+
 if [ ! -d ".venv" ]; then
     echo -e "\033[1;33mCreating new Python virtual environment (.venv)...\033[0m"
     python3 -m venv .venv

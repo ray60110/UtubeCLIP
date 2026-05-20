@@ -13,7 +13,7 @@ from rich.progress import Progress, TextColumn, BarColumn, TaskProgressColumn, D
 from rich.status import Status
 from rich.table import Table
 
-sys.path.append("/Users/rayyj/Gemini_projects")
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import utils
 import extractor
 

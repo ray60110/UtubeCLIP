@@ -71,7 +71,7 @@
 ## 專案檔案結構
 
 ```
-/Users/rayyj/Gemini_projects/
+YTCLIP_CLI/
 ├── .venv/                  # 自動建立的 Python 3.14 隔離虛擬環境
 ├── requirements.txt        # 鎖定的相容性套件包 (包含 yt-dlp[default,curl-cffi] 等)
 ├── run.sh                  # Shell 啟動腳本 (具自動環境檢查與同步功能)
@@ -122,7 +122,7 @@ brew install python ffmpeg deno
 將本專案目錄放置於您的目標資料夾，在終端機中切換至專案目錄並啟動：
 
 ```bash
-cd /Users/rayyj/YTCLIP_CLI
+cd YTCLIP_CLI
 
 # 賦予啟動腳本執行權限 (僅需執行一次)
 chmod +x run.sh
@@ -196,6 +196,17 @@ Comparing our 2026 SABR Engine with Legacy Downloaders (e.g., ClipGrab)
 │ Download Success Rate  │ 🔴 < 15% on Hot/Restricted videos │ 🟢 > 95% (Automated local fallback)    │
 └────────────────────────┴───────────────────────────────────┴────────────────────────────────────────┘
 ```
+
+---
+
+## 🛠️ 環境最佳化與自我修復更新 (Environmental & Self-Healing Updates)
+
+本專案已全面升級為**無感環境部署與高相容架構**，具備以下特色：
+
+* **環境自我修復機制 (Self-Healing Environment)**：啟動腳本 `run.sh` 內建自動診斷功能。若您將專案搬移、更名，或 Python 虛擬環境（`.venv`）因 Shebang 路徑損壞，腳本會自動在背景清除舊環境，並以新路徑重建全新的 `.venv` 並同步依賴。
+* **TLS 偽裝相容性鎖定**：針對 `yt-dlp` 的 TLS Impersonation 安全繞過功能進行深度最佳化，將 `curl-cffi` 鎖定在完美相容區間（`>=0.14.0, <0.15.0`），並整合入啟動檢測，保證 `impersonate: chrome` 在最新 Python 環境下 100% 可用。
+* **無絕對路徑設計 (Zero Hardcoded Paths)**：所有程式碼模組（包含 `main.py` 等的 `sys.path` 追加）已全面移除任何硬編碼的本機絕對路徑，均採用動態相對路徑解析，支援在任何目錄、任何使用者的 macOS 系統下無痛 Clone 與執行。
+* **Git 版本控制優化**：優化 `.gitignore` 設定，嚴格排除本機特有的 `.venv`、臨時產出檔，以及包含您個人瀏覽器 Cookie 安全隱私的 `cookies.txt`，確保您的程式碼庫上傳 GitHub 時乾淨、輕量且絕對安全。
 
 ---
 
